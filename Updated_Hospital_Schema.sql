@@ -1,11 +1,3 @@
--- ============================================================
---  HOSPITAL MANAGEMENT SYSTEM - 20 TABLE SCHEMA (SQL Server)
---  Tables are created in dependency order (parents first).
---  WARNING: drops and recreates hospital_db.
---  Foreign keys use the default NO ACTION (same effect as RESTRICT).
---  ON UPDATE CASCADE is omitted: IDENTITY keys cannot be updated,
---  and SQL Server rejects multiple cascade paths.
--- ============================================================
 CREATE DATABASE hospital_db;
 GO
 USE hospital_db;
@@ -21,7 +13,6 @@ CREATE TABLE ADMIN (
     Password_Hash  VARCHAR(255) NOT NULL,
     Email          VARCHAR(100) NOT NULL UNIQUE
 );
-GO
 
 -- ------------------------------------------------------------
 -- 2. SUPPLIER
@@ -33,7 +24,7 @@ CREATE TABLE SUPPLIER (
     Email          VARCHAR(100),
     Address        VARCHAR(255)
 );
-GO
+
 
 -- ------------------------------------------------------------
 -- 3. RECEPTION
@@ -47,7 +38,6 @@ CREATE TABLE RECEPTION (
     CONSTRAINT fk_reception_admin
         FOREIGN KEY (Admin_ID) REFERENCES ADMIN(Admin_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 4. ACCOUNTS
@@ -61,7 +51,7 @@ CREATE TABLE ACCOUNTS (
     CONSTRAINT fk_accounts_admin
         FOREIGN KEY (Admin_ID) REFERENCES ADMIN(Admin_ID)
 );
-GO
+
 
 -- ------------------------------------------------------------
 -- 5. DEPARTMENT
@@ -75,7 +65,6 @@ CREATE TABLE DEPARTMENT (
     CONSTRAINT fk_department_admin
         FOREIGN KEY (Admin_ID) REFERENCES ADMIN(Admin_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 6. DOCTOR
@@ -90,7 +79,6 @@ CREATE TABLE DOCTOR (
     CONSTRAINT fk_doctor_dept
         FOREIGN KEY (Dept_ID) REFERENCES DEPARTMENT(Dept_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 7. DOCTOR_SCHEDULE
@@ -108,7 +96,6 @@ CREATE TABLE DOCTOR_SCHEDULE (
         FOREIGN KEY (Doctor_ID) REFERENCES DOCTOR(Doctor_ID)
         ON DELETE CASCADE
 );
-GO
 
 -- ------------------------------------------------------------
 -- 8. WARD
@@ -121,7 +108,6 @@ CREATE TABLE WARD (
     CONSTRAINT fk_ward_dept
         FOREIGN KEY (Dept_ID) REFERENCES DEPARTMENT(Dept_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 9. ROOM
@@ -138,7 +124,6 @@ CREATE TABLE ROOM (
     CONSTRAINT fk_room_ward
         FOREIGN KEY (Ward_ID) REFERENCES WARD(Ward_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 10. NURSE
@@ -152,7 +137,6 @@ CREATE TABLE NURSE (
     CONSTRAINT fk_nurse_ward
         FOREIGN KEY (Ward_ID) REFERENCES WARD(Ward_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 11. EQUIPMENT
@@ -169,7 +153,6 @@ CREATE TABLE EQUIPMENT (
     CONSTRAINT fk_equipment_dept
         FOREIGN KEY (Dept_ID) REFERENCES DEPARTMENT(Dept_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 12. PHARMACY
@@ -183,7 +166,6 @@ CREATE TABLE PHARMACY (
     CONSTRAINT fk_pharmacy_dept
         FOREIGN KEY (Dept_ID) REFERENCES DEPARTMENT(Dept_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 13. MEDICINE
@@ -203,7 +185,6 @@ CREATE TABLE MEDICINE (
     CONSTRAINT fk_medicine_supplier
         FOREIGN KEY (Supplier_ID) REFERENCES SUPPLIER(Supplier_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 14. PATIENT
@@ -221,7 +202,6 @@ CREATE TABLE PATIENT (
     CONSTRAINT fk_patient_reception
         FOREIGN KEY (Reception_ID) REFERENCES RECEPTION(Reception_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 15. APPOINTMENT
@@ -242,7 +222,6 @@ CREATE TABLE APPOINTMENT (
     CONSTRAINT fk_appointment_doctor
         FOREIGN KEY (Doctor_ID) REFERENCES DOCTOR(Doctor_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 16. PRESCRIPTION
@@ -259,7 +238,6 @@ CREATE TABLE PRESCRIPTION (
     CONSTRAINT fk_prescription_medicine
         FOREIGN KEY (Medicine_ID) REFERENCES MEDICINE(Medicine_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 17. LAB_TEST
@@ -276,7 +254,6 @@ CREATE TABLE LAB_TEST (
         FOREIGN KEY (Appointment_ID) REFERENCES APPOINTMENT(Appointment_ID)
         ON DELETE CASCADE
 );
-GO
 
 -- ------------------------------------------------------------
 -- 18. SURGERY
@@ -300,7 +277,6 @@ CREATE TABLE SURGERY (
     CONSTRAINT fk_surgery_room
         FOREIGN KEY (Room_ID) REFERENCES ROOM(Room_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 19. ADMISSION
@@ -318,7 +294,6 @@ CREATE TABLE ADMISSION (
     CONSTRAINT fk_admission_room
         FOREIGN KEY (Room_ID) REFERENCES ROOM(Room_ID)
 );
-GO
 
 -- ------------------------------------------------------------
 -- 20. BILL
@@ -338,8 +313,4 @@ CREATE TABLE BILL (
     CONSTRAINT fk_bill_accounts
         FOREIGN KEY (Accounts_ID) REFERENCES ACCOUNTS(Accounts_ID)
 );
-GO
 
--- ============================================================
---  END OF SCHEMA (20 tables)
--- ============================================================
