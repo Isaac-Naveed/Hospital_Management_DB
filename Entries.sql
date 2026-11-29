@@ -1,8 +1,9 @@
 -- ============================================================
---  HOSPITAL MANAGEMENT SYSTEM - DATA (SQL Server)
---  10,000 rows across 20 tables. Run once, after 01_schema_sqlserver.sql.
---  Runs as one transaction: if any row fails, nothing is inserted.
---  Dated data is built as of 2026-11-28 (later dates = scheduled).
+--  HOSPITAL MANAGEMENT SYSTEM
+--	Built with so much care and love for our project
+--	Built for the Love of Game
+--	Run Updated_Hospital_Schema.sql before running this file
+--	Runs as one transaction: if any row fails, nothing is inserted, try again it will work (hopefully)
 -- ============================================================
 USE hospital_db;
 SET NOCOUNT ON;
